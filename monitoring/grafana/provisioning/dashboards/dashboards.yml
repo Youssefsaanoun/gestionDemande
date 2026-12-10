@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Gestion des demandes
+    orgId: 1
+    folder: Gestion des demandes
+    type: file
+    disableDeletion: true
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
