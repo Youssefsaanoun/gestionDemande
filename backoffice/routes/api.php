@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\Chat;
 use App\Http\Controllers\Demande;
+use App\Http\Controllers\Metrics;
 use App\Http\Controllers\Notifications;
 use App\Http\Controllers\User;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/metrics', Metrics::class);
 Route::post('/login', [User::class, 'login']);
 Route::post('/register', [User::class, 'register']);
 Route::post('/resetpassword', [User::class, 'forgetPassword']);
@@ -29,6 +31,10 @@ Route::middleware(['auth:api', 'role:admin,etudiant'])->group(function () {
     Route::get('/getDemandes/{id}', [Demande::class, 'show']);
     Route::put('/changeDemandes/{id}', [Demande::class, 'update']);
     Route::delete('/deleteDemande/{id}', [Demande::class, 'destroy']);
+});
+
+Route::middleware(['auth:api', 'role:admin'])->group(function () {
+    Route::post('/addNotification', [Notifications::class, 'store']);
 });
 
 Route::middleware(['auth:api', 'role:admin,etudiant'])->group(function () {
